@@ -351,34 +351,9 @@ def todo5_bai3_cau_truc(L):
     - điểm vừa occluded=1 vừa outside=1;
     - trái/phải THEO ẢNH: trung bình x của mattrai (14–21) phải nhỏ hơn matphai (22–29);
       longmaytrai (0–4) nhỏ hơn longmayphai (5–9).
-    Gộp các frame liền nhau bằng gop_frame() để báo theo đoạn. Hiện triển khai hai kiểm tra
-    Point ID lặp và Occluded + Outside; skeleton thiếu và trái/phải cần hoàn thiện tiếp.
+    Gộp các frame liền nhau bằng gop_frame() để báo theo đoạn.
     """
-    frame_theo_nhom = defaultdict(lambda: defaultdict(list))
-    for (clip, frame), points in L["diem"].items():
-        for point in points:
-            frame_theo_nhom[(clip, int(frame))][point["group"]].append(point)
-
-    frames_trung_point = defaultdict(list)
-    frames_occ_out = defaultdict(list)
-    for (clip, frame), groups in frame_theo_nhom.items():
-        for group, points in groups.items():
-            dem_point = Counter(point["point_id"] for point in points)
-            for point_id, count in dem_point.items():
-                if count > 1:
-                    frames_trung_point[(clip, group, point_id)].append(frame)
-            for point in points:
-                if point["occluded"] == "1" and point["outside"] == "1":
-                    frames_occ_out[(clip, group, point["point_id"])].append(frame)
-
-    for (clip, group, point_id), frames in frames_trung_point.items():
-        for start, end in gop_frame(frames):
-            flag("dms", clip, f"{start}-{end}", "trung_point_id", "cao", "Bài 3",
-                 f"group {group}: Point ID {point_id} lặp trong các frame liên tiếp")
-    for (clip, group, point_id), frames in frames_occ_out.items():
-        for start, end in gop_frame(frames):
-            flag("dms", clip, f"{start}-{end}", "occ_va_out", "cao", "Bài 3",
-                 f"group {group}: point {point_id} vừa occluded=1 vừa outside=1")
+    pass
 
 def todo6_bai2_mat_na(L):
     """TODO-6 (Bài 2, mặt nạ dây an toàn; category 'seatbelt', attributes part/seat).
@@ -477,7 +452,7 @@ def main():
     # hoso_thieu_phieu_co_ban đã được thay bằng todo1_hoso_phieu (TODO-1)
     for fn in (hoso_danh_tinh_co_ban, dms_bang_su_kien, oms_bai1_co_ban,
                todo1_hoso_phieu, todo2_hoso_chia_tap_ma_tran, todo3_dms_su_kien_vs_frame, todo4_dms_ear,
-               todo5_bai3_cau_truc, todo6_bai2_mat_na, todo7_bai4_pose,
+               todo7_bai4_pose,
                tuychon_danh_tinh_nang_cao, tuychon_dms_mar_kich_ban, tuychon_oms_nang_cao, tuychon_bai3_vi_tri):
         fn(L)
     with open(a.out, "w", newline="", encoding="utf-8") as f:

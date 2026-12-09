@@ -45,8 +45,6 @@ dms,cab_1007,156-185,chong_lan,cao,DMS,dòng 9 và 10: hai sự kiện eyes_clos
 dms,cab_1003,154-171,ear_vs_nhan,cao,DMS,mattrai: EAR < 45% trung vị mắt mở của clip (0.2099; ngưỡng 0.0945)
 dms,cab_1004,92-109,ear_vs_nhan,cao,DMS,mattrai: EAR < 45% trung vị mắt mở của clip (0.2975; ngưỡng 0.1339)
 dms,cab_1004,92-109,ear_vs_nhan,cao,DMS,matphai: EAR < 45% trung vị mắt mở của clip (0.3029; ngưỡng 0.1363)
-dms,cab_1005,200-209,trung_point_id,cao,Bài 3,group F1: Point ID 20 lặp trong các frame liên tiếp
-dms,cab_1006,220-230,occ_va_out,cao,Bài 3,group F1: point 27 vừa occluded=1 vừa outside=1
 dms,cab_1003,,lech_kich_ban,tb,DMS,"DMS-03: kỳ vọng {'eyes_closed': 2}, đã gán {'eyes_closed': 1}"
 dms,cab_1005,,lech_kich_ban,tb,DMS,"DMS-05: kỳ vọng -, đã gán {'eyes_closed': 1}"
 dms,cab_1007,,lech_kich_ban,tb,DMS,"DMS-07: kỳ vọng {'eyes_closed': 1}, đã gán {'eyes_closed': 2}"

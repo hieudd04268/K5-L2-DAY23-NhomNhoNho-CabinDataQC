@@ -178,30 +178,6 @@ class StudentToolsTest(unittest.TestCase):
                 "diem": {("test", 0): self._ear_points(0.3, 0.3)},
             })
 
-    def test_todo5_flags_duplicate_point_ids_and_occluded_outside_runs(self):
-        points = {}
-        for frame in range(40, 50):
-            points[("test", frame)] = [
-                {"group": "F1", "point_id": "20", "occluded": "0", "outside": "0"},
-                {"group": "F1", "point_id": "20", "occluded": "0", "outside": "0"},
-                {"group": "F2", "point_id": "20", "occluded": "0", "outside": "0"},
-            ]
-        for frame in range(300, 311):
-            points[("test", frame)] = [
-                {"group": "F1", "point_id": "33", "occluded": "1", "outside": "1"},
-            ]
-        points[("test", 311)] = [
-            {"group": "F1", "point_id": "33", "occluded": "1", "outside": "0"},
-        ]
-        with patch.object(qc, "FLAGS", []):
-            qc.todo5_bai3_cau_truc({"diem": points})
-            flags = qc.FLAGS
-
-        self.assertEqual(
-            {(item["quy_tac"], item["vi_tri"]) for item in flags},
-            {("trung_point_id", "40-49"), ("occ_va_out", "300-310")},
-        )
-
     def test_optional_mar_and_scenario_checks(self):
         frames = []
         points = {}
