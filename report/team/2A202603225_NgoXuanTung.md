@@ -14,8 +14,10 @@
 2. **Xác nhận cờ trên lô `lo/CAB-B01`**:
    - Dùng `src/xem.py` mở kiểm chứng 10 cờ thuộc Bài 3, Bài 2 (đủ 3/3 cờ OMS mức `cao` phần seatbelt) và (+) Vị trí Bài 3.
    - Lưu 10 ảnh bằng chứng trong `ket-qua/issue/` và ghi `I-001` đến `I-010` trong `ket-qua/issue_list.csv`: 9 ca `loi_that` (`I-001`–`I-008`, `I-010`) và 1 ca `hop_le` đối chứng (`I-009`).
-3. **Kiểm chéo phần B (DMS) của Lê Duy Bảo**:
-   - *(Chưa thực hiện — bổ sung sau khi kiểm chéo PR của Lê Duy Bảo)*
+3. **Kiểm chéo phần B (DMS) của Lê Duy Bảo** (nhánh `feature/bao-dms-todo3-todo4-mar`, commit `725d59b`):
+   - **Code & test**: `python -m unittest discover -s tests` đạt `15/15` test; chạy `src/cham_report.py` trên `luyen/CAB-L01` xác nhận `TODO-3` và `TODO-4` bắt đủ 100% lỗi DMS bắt buộc (`ngap_lech`, `nham_khong_su_kien`, `nhan_mat_sai`) với 0 cờ nhầm DMS.
+   - **Góp ý kỹ thuật đã xử lý**: phát hiện file typo `ket-qua/report_CAB-B01.cs` và phần code trùng sang `todo5_bai3_cau_truc`; Bảo đã xóa file typo và hoàn nguyên `TODO-5` giúp `src/kiem_cabin.py` và `tests/test_qc.py` auto-merge sạch với nhánh C (`git merge-tree`).
+   - **Đối chiếu trực quan cờ DMS (`src/xem.py`)**: xác nhận đồng ý `B-DMS-008` (`cab_1004` f100, hai mắt nhắm hẳn → `loi_that`) và `B-DMS-011` (`cab_1003` f160, mắt mở rõ sau kính, đốm lóa kéo bẹp landmark `mattrai` → `khong_loi`, giữ `eye=open` và chuyển sửa Bài 3); đối chiếu `B-DMS-012` (`cab_1008` f150, miệng há to ngáp trong khi `mouth=closed`) và góp ý Bảo chốt các dòng `can_xem` (`B-DMS-012`–`015`) trước khi gộp `ket-qua/issue_list.csv`.
 
 ## Điều rút ra
 
