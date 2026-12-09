@@ -22,6 +22,8 @@ chạy thử trên dòng sai cố ý và dòng đúng trước khi tin; không d
 """
 import argparse, csv, json, math, os, re, statistics, sys
 from collections import Counter, defaultdict
+import numpy as np
+from PIL import Image, ImageDraw
 
 from cabin_chuan import (GIA_TRI, SU_KIEN, SO_FRAME_TOI_THIEU, SKELETON, EAR_DIEM, GHE,
                          THUOC_TINH_PERSON, CAP_POSE, MOC_DAU, NGUONG_POSE_VISIBLE,
@@ -245,7 +247,39 @@ def todo5_bai3_cau_truc(L):
       longmaytrai (0–4) nhỏ hơn longmayphai (5–9).
     Gộp các frame liền nhau bằng gop_frame() để báo theo đoạn.
     """
-    pass
+    tat_ca_sk = set(SKELETON)
+    for clip, frs in L["frames"].items():
+        loi = defaultdict(list)
+        for r in frs:
+            f = int(r["frame"])
+            ps = L["diem"][(clip, f)]
+            theo_nhom = defaultdict(list)
+            for p in ps:
+                theo_nhom[p["group"]].append(p["point_id"])
+            if any(len(v) != len(set(v)) for v in theo_nhom.values()):
+                loi["trung_point_id"].append(f)
+            if tat_ca_sk - {p["skeleton"] for p in ps}:
+                loi["thieu_skeleton"].append(f)
+            if any(p["occluded"] == "1" and p["outside"] == "1" for p in ps):
+                loi["occ_va_out"].append(f)
+            d = diem_dung_duoc(L, clip, f)
+            for trai, phai in (("mattrai", "matphai"), ("longmaytrai", "longmayphai")):
+                xl = [d[i][0] for i in SKELETON[trai] if i in d]
+                xr = [d[i][0] for i in SKELETON[phai] if i in d]
+                if xl and xr and statistics.mean(xl) >= statistics.mean(xr):
+                    loi["dao_trai_phai"].append(f)
+                    break
+        for qt, fs in loi.items():
+            for s, e in gop_frame(fs):
+                flag("dms", clip, f"{s}-{e}", qt, "cao", "Bài 3", f"{qt} ({e - s + 1} frame)")
+
+def _ve_mat_na(ann, w, h):
+    im = Image.new("1", (w, h), 0)
+    ve = ImageDraw.Draw(im)
+    for poly in ann.get("segmentation") or []:
+        if len(poly) >= 6:
+            ve.polygon(poly, fill=1)
+    return np.asarray(im, dtype=bool)
 
 def todo6_bai2_mat_na(L):
     """TODO-6 (Bài 2, mặt nạ dây an toàn; category 'seatbelt', attributes part/seat).
@@ -254,7 +288,60 @@ def todo6_bai2_mat_na(L):
     - hai mặt nạ trùng nhau > 30% diện tích mặt nạ nhỏ hơn.
     Gợi ý: vẽ polygon ra ảnh nhị phân bằng PIL.ImageDraw.polygon rồi so pixel (numpy).
     """
-    pass
+    ten = L["ten_lop"]
+    kt = {im["id"]: (im["width"], im["height"]) for im in L["coco"]["images"]}
+    for img, anns in L["anh"].items():
+        w, h = kt[img]
+        persons = [a for a in anns if ten[a["category_id"]] == "person"]
+        belts = [a for a in anns if ten[a["category_id"]] == "seatbelt"]
+        diags = [b for b in belts if b.get("attributes", {}).get("part") == "diagonal"]
+        ghe_co_day = {b.get("attributes", {}).get("seat") for b in diags}
+
+        for p in persons:
+            at = p.get("attributes", {})
+            if at.get("belt") != "fastened":
+                continue
+            px, py, pw, ph = p["bbox"]
+            co_day_trong_hop = any(
+                px <= b["bbox"][0] + b["bbox"][2] / 2 <= px + pw
+                and py <= b["bbox"][1] + b["bbox"][3] / 2 <= py + ph
+                for b in diags
+            )
+            pose = L["pose"].get(p["id"], {})
+            # Nếu cả hai vai đều bị che thì không thể vẽ dây chéo (đó là lỗi belt_khong_can_cu)
+            vai_co = [pose[k] for k in (6, 7) if k in pose]
+            ca_hai_vai_che = len(vai_co) == 2 and all(r["occluded"] != "0" or r["outside"] != "0" for r in vai_co)
+            if at.get("seat") not in ghe_co_day and not co_day_trong_hop and not ca_hai_vai_che:
+                flag("oms", img, f"ann={p['id']}", "thieu_mat_na", "cao", "Bài 2",
+                     f"ghế {at.get('seat')}: belt=fastened nhưng thiếu mặt nạ diagonal")
+
+        masks = {b["id"]: _ve_mat_na(b, w, h) for b in belts}
+        areas = {bid: int(m.sum()) for bid, m in masks.items()}
+
+        da_co_tay = set()
+        for p in persons:
+            pose = L["pose"].get(p["id"], {})
+            for pt in (10, 11):
+                r = pose.get(pt)
+                if not r or r["x"] == "" or r["occluded"] != "0" or r["outside"] != "0":
+                    continue
+                x, y = int(round(float(r["x"]))), int(round(float(r["y"])))
+                if not (0 <= x < w and 0 <= y < h):
+                    continue
+                for b in diags:
+                    if masks[b["id"]][y, x] and (b["id"], p["id"]) not in da_co_tay:
+                        da_co_tay.add((b["id"], p["id"]))
+                        flag("oms", img, f"ann={b['id']};{p['id']}", "mat_na_phu_tay", "cao", "Bài 2",
+                             f"cổ tay {pt} Visible nằm trong mặt nạ dây chéo {b['id']}")
+
+        for i, b1 in enumerate(belts):
+            for b2 in belts[i + 1:]:
+                m = min(areas[b1["id"]], areas[b2["id"]])
+                if m > 0:
+                    giao = int((masks[b1["id"]] & masks[b2["id"]]).sum())
+                    if giao > 0.3 * m:
+                        flag("oms", img, f"ann={b1['id']};{b2['id']}", "mat_na_trung", "cao", "Bài 2",
+                             f"trùng {giao}/{m} px ({giao / m:.0%})")
 
 def todo7_bai4_pose(L):
     """TODO-7 (Bài 4, pose 17 điểm, L = trái ảnh = số lẻ).
@@ -287,7 +374,54 @@ def tuychon_oms_nang_cao(L):
 def tuychon_bai3_vi_tri(L):
     """(+) điểm ngoài hộp mặt; skeleton nhảy > 10% bề rộng mặt giữa hai frame;
     thứ tự dọc mắt < mũi < miệng (mức thấp: mặt ngửa với camera táp-lô là hợp lệ)."""
-    pass
+    mat_ids = SKELETON["mattrai"] + SKELETON["matphai"]
+    mui_ids = SKELETON["songmui"]
+    mieng_ids = SKELETON["moingoai"] + SKELETON["moitrong"]
+
+    for clip, frs in L["frames"].items():
+        ngoai, nhay, doc = [], [], []
+        prev_f, prev_d, prev_loi_khac = None, None, False
+        for r in frs:
+            f = int(r["frame"])
+            x1, y1, x2, y2 = float(r["face_x1"]), float(r["face_y1"]), float(r["face_x2"]), float(r["face_y2"])
+            w = x2 - x1
+            d = diem_dung_duoc(L, clip, f)
+
+            la_ngoai = any(x < x1 or x > x2 or y < y1 or y > y2 for x, y in d.values())
+            if la_ngoai:
+                ngoai.append(f)
+
+            la_dao = any(
+                (xl := [d[i][0] for i in SKELETON[t] if i in d])
+                and (xr := [d[i][0] for i in SKELETON[p] if i in d])
+                and statistics.mean(xl) >= statistics.mean(xr)
+                for t, p in (("mattrai", "matphai"), ("longmaytrai", "longmayphai"))
+            )
+            loi_khac = la_ngoai or la_dao
+
+            if prev_d is not None and f == prev_f + 1 and w > 0 and not loi_khac and not prev_loi_khac:
+                for ids in SKELETON.values():
+                    chung = [i for i in ids if i in d and i in prev_d]
+                    if chung:
+                        cx = statistics.mean(d[i][0] for i in chung)
+                        cy = statistics.mean(d[i][1] for i in chung)
+                        px = statistics.mean(prev_d[i][0] for i in chung)
+                        py = statistics.mean(prev_d[i][1] for i in chung)
+                        if math.hypot(cx - px, cy - py) > 0.1 * w:
+                            nhay.append(f)
+                            break
+
+            ym = [d[i][1] for i in mat_ids if i in d]
+            yn = [d[i][1] for i in mui_ids if i in d]
+            ymi = [d[i][1] for i in mieng_ids if i in d]
+            if ym and yn and ymi and not (statistics.mean(ym) < statistics.mean(yn) < statistics.mean(ymi)):
+                doc.append(f)
+
+            prev_f, prev_d, prev_loi_khac = f, d, loi_khac
+
+        for qt, muc, fs in (("diem_ngoai_hop", "tb", ngoai), ("nhay_diem", "tb", nhay), ("thu_tu_doc", "thap", doc)):
+            for s, e in gop_frame(fs):
+                flag("dms", clip, f"{s}-{e}", qt, muc, "Bài 3 (+)", f"{qt} ({e - s + 1} frame)")
 
 # =====================================================================
 def main():
