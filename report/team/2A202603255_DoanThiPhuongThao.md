@@ -55,7 +55,7 @@ Bằng chứng:
 | D-004 | 31 | ann=206 | thieu_pose |
 | D-005 | 12 | ann=85 | thieu_thuoc_tinh |
 
-Bằng chứng: `ket-qua/issue_list_thao.csv`.
+Bằng chứng: `ket-qua/issue_list.csv` (D-001…D-005).
 
 ### 4. Kiểm tra chéo người A
 
