@@ -86,6 +86,42 @@ class StudentToolsTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Không đọc được frame 9999"):
                 xem.doc_frame("test.mp4", 9999)
 
+    def test_todo5_todo6_and_bai3_bonus(self):
+        # TODO-5: trung_point_id, thieu_skeleton, occ_va_out, dao_trai_phai
+        pts = [
+            {"group": "F1", "skeleton": "mattrai", "point_id": "14", "x": "200", "y": "50", "occluded": "0", "outside": "0"},
+            {"group": "F1", "skeleton": "mattrai", "point_id": "14", "x": "205", "y": "50", "occluded": "1", "outside": "1"},
+            {"group": "F1", "skeleton": "matphai", "point_id": "22", "x": "100", "y": "50", "occluded": "0", "outside": "0"},
+        ]
+        L5 = {"frames": {"c1": [{"frame": "0"}]}, "diem": {("c1", 0): pts}}
+        with patch.object(qc, "FLAGS", []):
+            qc.todo5_bai3_cau_truc(L5)
+            self.assertEqual(
+                {f["quy_tac"] for f in qc.FLAGS},
+                {"trung_point_id", "thieu_skeleton", "occ_va_out", "dao_trai_phai"},
+            )
+
+        # TODO-6: thieu_mat_na, mat_na_phu_tay, mat_na_trung
+        L6 = {
+            "ten_lop": {1: "person", 4: "seatbelt"},
+            "coco": {"images": [{"id": 1, "width": 100, "height": 100}]},
+            "anh": {1: [
+                {"id": 10, "category_id": 1, "bbox": [0, 0, 40, 40], "attributes": {"seat": "S1", "belt": "fastened"}},
+                {"id": 11, "category_id": 1, "bbox": [50, 0, 40, 40], "attributes": {"seat": "S2", "belt": "fastened"}},
+                {"id": 20, "category_id": 4, "bbox": [50, 0, 40, 40], "segmentation": [[50, 0, 90, 0, 90, 40, 50, 40]],
+                 "attributes": {"part": "diagonal", "seat": "S2"}},
+                {"id": 21, "category_id": 4, "bbox": [55, 5, 35, 35], "segmentation": [[55, 5, 90, 5, 90, 40, 55, 40]],
+                 "attributes": {"part": "lap", "seat": "S2"}},
+            ]},
+            "pose": {11: {10: {"x": "60", "y": "20", "occluded": "0", "outside": "0"}}},
+        }
+        with patch.object(qc, "FLAGS", []):
+            qc.todo6_bai2_mat_na(L6)
+            self.assertEqual(
+                {f["quy_tac"] for f in qc.FLAGS},
+                {"thieu_mat_na", "mat_na_phu_tay", "mat_na_trung"},
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
