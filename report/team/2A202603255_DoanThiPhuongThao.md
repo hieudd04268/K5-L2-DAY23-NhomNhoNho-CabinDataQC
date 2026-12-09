@@ -1,4 +1,4 @@
-﻿# Báo cáo cá nhân · Day 23
+# Báo cáo cá nhân · Day 23
 
 - MSSV: 2A202603255
 
@@ -25,17 +25,11 @@ Hoàn thành hàm `todo7_bai4_pose(L)` trong `src/kiem_cabin.py`, bao gồm bố
 Kết quả trên lô luyện CAB-L01:
 
 | Chỉ số | Baseline | Sau TODO-7 |
-
 |---|---:|---:|
-
 | Tổng số cờ | 30 | 32 |
-
 | Cờ đúng | 8 | 10 |
-
 | Cờ nhầm | 22 | 22 |
-
 | Precision | 26,7% | 31,2% |
-
 | Recall | 30,8% | 38,5% |
 
 Phát hiện đúng 2/2 lỗi Pose trong đáp án, không phát sinh thêm cờ nhầm.
@@ -65,17 +59,11 @@ Bằng chứng:
 Đối chiếu tọa độ, trạng thái điểm và thuộc tính annotation, ghi nhận 5 lỗi cấu trúc nhãn:
 
 | Issue | Image ID | Annotation | Quy tắc |
-
 |---|---:|---|---|
-
 | D-001 | 23 | ann=160 | pose_dao_lr |
-
 | D-002 | 26 | ann=180 | pose_occ_out |
-
 | D-003 | 28 | ann=194 | pose_thieu_scope |
-
 | D-004 | 31 | ann=206 | thieu_pose |
-
 | D-005 | 12 | ann=85 | thieu_thuoc_tinh |
 
 Bằng chứng: `ket-qua/issue_list_thao.csv`.
@@ -121,6 +109,3 @@ Ví dụ, issue D-002 tại ảnh 26, annotation 180 có điểm 14 đồng th�
 Ngoài ra, một skeleton có thể hợp lệ về cấu trúc và thứ tự điểm nhưng vẫn sai vị trí khớp trên cơ thể. Đây là loại lỗi mà công cụ hiện tại có thể bỏ lọt.
 
 Do đó, cần kết hợp QC tự động với kiểm tra thủ công, kiểm tra mẫu ngoài cờ và kiểm thử trên cả dữ liệu đúng lẫn dữ liệu sai trước khi đưa ra quyết định Release, Hold hoặc Rework.
-
-
-
