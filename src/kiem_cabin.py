@@ -452,13 +452,100 @@ def todo6_bai2_mat_na(L):
                              f"trùng {giao}/{m} px ({giao / m:.0%})")
 
 def todo7_bai4_pose(L):
-    """TODO-7 (Bài 4, pose 17 điểm, L = trái ảnh = số lẻ).
-    - person không có skeleton nào;
-    - điểm vừa occluded=1 vừa outside=1;
-    - dưới 6 điểm Visible mà scope khác UNCERTAIN_SCOPE (khi còn mốc đầu 1–5);
-    - L/R theo ảnh: x(7) < x(6) và x(13) < x(12). KHÔNG kiểm cổ tay: khoanh tay là hợp lệ.
-    """
-    pass
+    """TODO-7: Kiem tra chat luong pose 17 diem."""
+    ten = L["ten_lop"]
+
+    def visible(p):
+        return (
+            p.get("occluded") == "0"
+            and p.get("outside") == "0"
+            and p.get("x") not in ("", None)
+            and p.get("y") not in ("", None)
+        )
+
+    for img, anns in L["anh"].items():
+        for a in anns:
+            if ten[a["category_id"]] != "person":
+                continue
+
+            aid = a["id"]
+            vi_tri = f"ann={aid}"
+            pose = L["pose"].get(aid, {})
+
+            # 1. Kiem tra thieu skeleton
+            if not pose:
+                flag(
+                    "oms", img, vi_tri,
+                    "thieu_pose", "cao", "Bài 4",
+                    "Person khong co skeleton"
+                )
+                continue
+
+            # 2. Kiem tra occluded va outside
+            bad = [
+                pid for pid, p in pose.items()
+                if p.get("occluded") == "1"
+                and p.get("outside") == "1"
+            ]
+
+            if bad:
+                flag(
+                    "oms", img, vi_tri,
+                    "pose_occ_out", "cao", "Bài 4",
+                    f"Diem mau thuan: {bad}"
+                )
+
+            # 3. Kiem tra UNCERTAIN_SCOPE
+            n_visible = sum(
+                visible(p) for p in pose.values()
+            )
+
+            has_head = any(
+                pid in pose and visible(pose[pid])
+                for pid in MOC_DAU
+            )
+
+            has_scope = any(
+                p.get("scope", "").strip()
+                == "UNCERTAIN_SCOPE"
+                for p in pose.values()
+            )
+
+            if (
+                n_visible < NGUONG_POSE_VISIBLE
+                and has_head
+                and not has_scope
+            ):
+                flag(
+                    "oms", img, vi_tri,
+                    "pose_thieu_scope", "cao", "Bài 4",
+                    f"Chi {n_visible}/17 diem Visible, "
+                    "thieu UNCERTAIN_SCOPE"
+                )
+
+            # 4. Kiem tra dao trai/phai
+            bad_pairs = []
+
+            for right, left in [(6, 7), (12, 13)]:
+                if right not in pose or left not in pose:
+                    continue
+
+                pr = pose[right]
+                pl = pose[left]
+
+                if not visible(pr) or not visible(pl):
+                    continue
+
+                if float(pl["x"]) >= float(pr["x"]):
+                    bad_pairs.append(f"{right}-{left}")
+
+            if bad_pairs:
+                flag(
+                    "oms", img, vi_tri,
+                    "pose_dao_lr", "cao", "Bài 4",
+                    "Dao trai/phai: " + ", ".join(bad_pairs)
+                )
+
 
 # =====================================================================
 # TUỲ CHỌN (+)

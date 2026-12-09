@@ -1,0 +1,33 @@
+phan,doi_tuong,vi_tri,quy_tac,muc,bai,chi_tiet
+hoso,cab_2006.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
+hoso,cab_2019.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
+hoso,Le_Thi_Hoa_dms02.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
+hoso,cab_2071.mp4,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0001.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0002.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0003.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0004.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0005.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0006.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0007.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0008.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0009.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0010.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0011.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0012.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0013.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0014.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0015.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0016.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0017.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0018.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0019.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0020.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+hoso,syn_0021.png,consent_id,thieu_phieu,cao,Ô 2,THIEU PHIEU
+dms,cab_9003,100-239,end_nho_hon_start,cao,DMS,dòng 5: end < start
+dms,cab_9004,48-53,su_kien_qua_ngan,cao,DMS,dòng 6: eyes_closed 6 frame
+oms,2,ann=10;13,trung_ghe,cao,Bài 1,"ghế S3: ['adult', 'adult']"
+oms,5,ann=29,tre_ghe_lai,cao,Bài 1,TRE O GHE LAI
+oms,6,ann=32,thieu_thuoc_tinh,cao,Bài 1,THIEU belt
+oms,10,ann=54,pose_dao_lr,cao,Bài 4,"Dao trai/phai: 6-7, 12-13"
+oms,12,ann=69,pose_thieu_scope,cao,Bài 4,"Chi 5/17 diem Visible, thieu UNCERTAIN_SCOPE"

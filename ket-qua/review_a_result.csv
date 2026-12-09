@@ -1,0 +1,26 @@
+phan,doi_tuong,vi_tri,quy_tac,muc,bai,chi_tiet
+hoso,cab_2006.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
+hoso,cab_2019.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
+hoso,Le_Thi_Hoa_dms02.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
+dms,cab_9003,100-239,end_nho_hon_start,cao,DMS,dòng 5: end < start
+dms,cab_9004,48-53,su_kien_qua_ngan,cao,DMS,dòng 6: eyes_closed 6 frame
+oms,2,ann=10;13,trung_ghe,cao,Bài 1,"ghế S3: ['adult', 'adult']"
+oms,5,ann=29,tre_ghe_lai,cao,Bài 1,TRE O GHE LAI
+oms,6,ann=32,thieu_thuoc_tinh,cao,Bài 1,THIEU belt
+hoso,cab_2018.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,C012: đã rút 2026-12-01
+hoso,cab_2030.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,C015: thiếu tick lien_he
+hoso,cab_2046.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,C012: đã rút 2026-12-01
+hoso,cab_2048.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,C015: thiếu tick lien_he
+hoso,cab_2062.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,C015: thiếu tick lien_he
+hoso,cab_2071.mp4,consent_id,thieu_phieu,cao,Ô 2,clip thật P008 không có consent_id
+hoso,cab_2092.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,C012: đã rút 2026-12-01
+hoso,cab_2094.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,C012: đã rút 2026-12-01
+hoso,cab_2097.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,C012: đã rút 2026-12-01
+hoso,cab_2115.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,C015: thiếu tick lien_he
+hoso,cab_2119.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,C012: đã rút 2026-12-01
+hoso,syn_0001.png,split,synth_trong_test,cao,Ô 3,dữ liệu synthetic nằm trong tập test
+hoso,syn_0002.png,split,synth_trong_test,cao,Ô 3,dữ liệu synthetic nằm trong tập test
+hoso,P003,split,ro_ri_nguoi,cao,Ô 3,"train=1 clip, test: cab_2014.mp4;cab_2078.mp4;cab_2084.mp4;cab_2106.mp4;cab_2112.mp4;cab_2122.mp4;cab_9001.mp4"
+hoso,ma_tran,khau_trang|nang_gat,o_thieu,tb,Ô 1,khau_trang × nang_gat: 0 clip thật < mục tiêu 5
+hoso,ma_tran,khau_trang|ham,o_thieu,tb,Ô 1,khau_trang × ham: 3 clip thật < mục tiêu 5
+hoso,ma_tran,khong|ham,o_thieu,tb,Ô 1,khong × ham: 0 clip thật < mục tiêu 5

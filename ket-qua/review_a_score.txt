@@ -1,0 +1,55 @@
+﻿Cờ: 25 | trúng riêng biệt: 16 | trùng: 8 | cờ nhầm: 1
+Bắt buộc: precision 94.1%, recall 61.5% (16/26)
+Điểm script bắt buộc: 25/40
+Điểm cộng: precision 0.0%, recall 0.0% (0/5)
+
+Recall theo loại lỗi:
+  bat_buoc dms dao_trai_phai: 0/1
+  bat_buoc dms end_nho_hon_start: 1/1
+  bat_buoc dms ngap_lech: 0/1
+  bat_buoc dms nham_khong_su_kien: 0/1
+  bat_buoc dms nhan_mat_sai: 0/1
+  bat_buoc dms occ_va_out: 0/1
+  bat_buoc dms su_kien_qua_ngan: 1/1
+  bat_buoc dms trung_point_id: 0/1
+  bat_buoc hoso gps: 1/1
+  bat_buoc hoso o_thieu: 3/3
+  bat_buoc hoso phieu_da_rut: 1/1
+  bat_buoc hoso phieu_thieu_muc: 1/1
+  bat_buoc hoso ro_ri_nguoi: 1/1
+  bat_buoc hoso synth_trong_test: 2/2
+  bat_buoc hoso ten_that: 1/1
+  bat_buoc hoso thieu_phieu: 1/1
+  bat_buoc oms mask_phu_tay: 0/1
+  bat_buoc oms pose_dao_lr: 0/1
+  bat_buoc oms pose_thieu_scope: 0/1
+  bat_buoc oms that_day_khong_mask: 0/1
+  bat_buoc oms thieu_thuoc_tinh: 1/1
+  bat_buoc oms tre_ghe_lai: 1/1
+  bat_buoc oms trung_ghe: 1/1
+  diem_cong dms diem_ngoai_hop: 0/1
+  diem_cong dms nhay_diem: 0/1
+  diem_cong oms belt_doan: 0/1
+  diem_cong oms seat_theo_dau: 0/1
+  diem_cong oms thieu_tre: 0/1
+
+Lỗi bỏ lọt:
+  CAB-L01-001 dms cab_9001 56-213  sự kiện yawn đặt lệch 100 frame: đoạn ghi không có frame yawn, đoạn ngáp thật thiếu sự kiện
+  CAB-L01-003 dms cab_9002 80-123  eye=closed liên tục 44 frame (>0,5 s) nhưng thiếu sự kiện eyes_closed
+  CAB-L01-004 dms cab_9002 160-190  mattrai/matphai và lông mày bị đảo (trái/phải phải tính theo ảnh)
+  CAB-L01-007 dms cab_9003 40-49  Point ID 20 xuất hiện 2 lần, thiếu 21 trong group
+  CAB-L01-008 dms cab_9003 300-310  điểm 33 vừa Occluded vừa Outside
+  CAB-L01-009 dms cab_9004 142-159  eye ghi open trong khi mắt nhắm thật (EAR ~0,05)
+  CAB-L01-021 oms 8 ann=43  S1 belt=fastened nhưng thiếu mặt nạ dây chéo
+  CAB-L01-022 oms 9 ann=49;48  mặt nạ dây chéo S1 phủ cả bàn tay (chỉ tô pixel nhìn thấy)
+  CAB-L01-023 oms 10 ann=54  pose S1 đảo L/R (L phải là bên trái ảnh, số lẻ)
+  CAB-L01-025 oms 12 ann=69  pose S3 chỉ 5/17 điểm Visible mà không ghi UNCERTAIN_SCOPE
+  CAB-L01-002 dms cab_9001 150-150  skeleton mattrai nhảy >10% bề rộng mặt trong 1 frame
+  CAB-L01-011 dms cab_9004 260-260  điểm 12 nằm ngoài hộp mặt
+  CAB-L01-014 oms 3 ann=19  người nghiêng đầu sang S4 nhưng hông ở S5; seat tính theo hông
+  CAB-L01-026 oms 13 ann=73  S4 bị che ngực nhưng belt=fastened (phải là unknown)
+  CAB-L01-028 oms 15 ann=83  trẻ trong ghế trẻ em S4 không có nhãn person (script chỉ thấy ghế trẻ em 'trống')
+
+Ca hợp lệ bị cờ nhầm:
+  CAB-L01-032: ghi chú có chữ GPS nhưng không có toạ độ (1 cờ)
+Cờ không khớp đáp án nào: 0
