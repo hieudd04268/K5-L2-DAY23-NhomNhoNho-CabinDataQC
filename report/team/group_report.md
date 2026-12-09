@@ -30,7 +30,8 @@ Kiểm script trên lô luyện CAB-L01 (`cham_report.py`):
 ## 2. Người xem gì
 
 - Đã mở ảnh/video/bảng: **40 cờ** (`ket-qua/issue_list.csv`). Cách chọn: **tất cả 10 cờ OMS mức cao**, mỗi loại quy tắc DMS và Bài 3 ít nhất 1 cờ (22 cờ DMS), hồ sơ chọn 1 đại diện cho mỗi lỗi phiếu/chia tập/ma trận (8 cờ).
-- Trong số đã mở: **34 lỗi thật, 2 hợp lệ** (I-009 `thu_tu_doc` mặt ngửa; B-DMS-011 EAR thấp do kính), **4 cần xem thêm video** (B-DMS-012 MAR, B-DMS-013…015 lệch kịch bản) → precision ước lượng = 34/36 ≈ **94%** trên các cờ đã có kết luận.
+- Trong số đã mở: **38 lỗi thật, 2 hợp lệ** (I-009 `thu_tu_doc` mặt ngửa; B-DMS-011 EAR thấp do kính) → precision ước lượng = 38/40 = **95%**.
+- Ca "cờ đúng nhưng sửa khác chỗ": B-DMS-013…015 (`lech_kich_ban`) là lỗi thật, nhưng gốc nằm ở event (thiếu event 230-277, event quá ngắn, hai event chồng lấn: B-DMS-005, 002, 009/010), nên sửa `events.csv` chứ không sửa kịch bản. B-DMS-012 (`cab_1008` f150) đã được hai người (Lê Duy Bảo, Ngô Xuân Tùng) đối chiếu video: miệng há to 48 frame nhưng `mouth=closed/talk` → ngáp bị bỏ sót.
 - Mẫu kiểm tay ngoài cờ (ảnh KHÔNG bị cờ): 3 ảnh OMS (6, 15, 36), thấy **2 lỗi**:
   - ảnh 15, `ann=107`: trẻ ngồi trong child_seat #106 ở S4 nhưng `seat=S5` (`ket-qua/issue/ngoai_co_oms_15.png`);
   - ảnh 36: child_seat #237 ở S3 có trẻ nhìn thấy nhưng không có box person (`ket-qua/issue/ngoai_co_oms_36.png`);
@@ -54,10 +55,10 @@ Kiểm script trên lô luyện CAB-L01 (`cham_report.py`):
 - Lý do (dẫn mã issue):
   - Pháp lý/đồng ý: P021 đã rút phiếu nhưng 5 clip còn trong lô (A-HOSO-002); phiếu C045 do nhân viên tick (A-HOSO-003), C026 thiếu mục (A-HOSO-004), clip thiếu phiếu (A-HOSO-001), phiếu sai người (A-HOSO-005).
   - Chia tập: synthetic trong test (A-HOSO-006), P002 rò rỉ train/test (A-HOSO-007); ma trận thiếu 3 ô khẩu trang (A-HOSO-008).
-  - Nhãn DMS sai sự kiện/nhãn mắt (B-DMS-001…010), Bài 3 sai cấu trúc điểm (I-001…004, I-008, I-010).
+  - Nhãn DMS sai sự kiện/nhãn mắt/miệng (B-DMS-001…010, B-DMS-012…015), Bài 3 sai cấu trúc điểm (I-001…004, I-008, I-010).
   - Nhãn OMS sai ở cả 10 cờ mức cao (A-OMS-001, A-OMS-002, I-005…007, D-001…005) và lỗi lọt ở mẫu ngoài cờ (ảnh 15, 36).
 - Việc phải xong trước khi gửi khách:
   1. Xoá clip + nhãn của P021, ghi log; tạm giữ clip của P026, P035, P039, P045 tới khi có phiếu hợp lệ; sửa consent_id của cab_2094.
   2. Chuyển syn_0001…0003 về train, đưa mọi clip của P002 về một tập; lên kế hoạch thu thêm clip cho 3 ô ma trận thiếu.
-  3. Gửi lại nhãn DMS, Bài 3, OMS theo `issue_list.csv` cho người gán nhãn; xem video 4 cờ `can_xem`.
+  3. Gửi lại nhãn DMS, Bài 3, OMS theo `issue_list.csv` cho người gán nhãn (38 lỗi thật).
   4. Cài quy tắc OMS nâng cao, chạy lại script và kiểm thêm mẫu ngoài cờ (≥10 ảnh OMS) trước khi xét Release.

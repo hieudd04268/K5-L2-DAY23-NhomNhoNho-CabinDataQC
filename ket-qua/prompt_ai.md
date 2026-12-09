@@ -24,6 +24,23 @@ Yêu cầu:
 
 - Tạo 5 ca sai và 5 ca đúng để kiểm thử tự động.
 
+#### Prompt trình bày theo mẫu 4 phần (`mau/prompt_ai.md`)
+
+Cùng các yêu cầu ở trên, xếp lại theo bốn phần của mẫu:
+
+1. **Dữ liệu vào**
+   - `oms/pose_points.csv`: cột `image_id, person_ann_id, point, x, y, occluded, outside, scope`; `point` đánh số 1–17; `occluded`/`outside` là `0`/`1`; `scope` trống hoặc `UNCERTAIN_SCOPE`.
+   - `oms/instances_default.json` (COCO 1.0): annotation lớp `person`, nối với pose qua `person_ann_id = annotation.id`.
+   - Toạ độ pixel trên ảnh camera trần. Trong script đã nạp sẵn: `L["anh"]` (image_id → annotation), `L["pose"]` (person_ann_id → {point: dòng}).
+2. **Quy tắc** (chép từ guideline Bài 4 · Day22-OMS, không để AI đoán)
+   - Mỗi box `person` phải có skeleton → nếu không: `thieu_pose`.
+   - Một điểm không được đồng thời `occluded=1` và `outside=1` → `pose_occ_out`.
+   - Visible = `occluded=0`, `outside=0`, có x, y. Nếu số điểm Visible < 6 (`NGUONG_POSE_VISIBLE`), còn ít nhất một mốc đầu 1–5 Visible, mà không có `scope=UNCERTAIN_SCOPE` → `pose_thieu_scope`.
+   - L = trái ảnh = số lẻ. Vai 6/7 và hông 12/13 lấy theo vị trí trên ảnh: cờ `pose_dao_lr` khi x(7) ≥ x(6) hoặc x(13) ≥ x(12) và cả hai điểm của cặp đều Visible.
+   - Không cờ khuỷu/cổ tay bắt chéo: khi khoanh tay, cổ tay đi theo vai cùng tay nên x có thể đảo, vẫn hợp lệ.
+3. **Kết quả ra**: gọi `flag("oms", image_id, "ann=<person_ann_id>", <quy_tac>, "cao", "Bài 4", <chi_tiet>)`, ghi vào `ket-qua/report_CAB-B01.csv` với cột `phan, doi_tuong, vi_tri, quy_tac, muc, bai, chi_tiet`.
+4. **Ràng buộc**: chỉ thư viện chuẩn và hằng số trong `cabin_chuan.py` (`MOC_DAU`, `NGUONG_POSE_VISIBLE`); chỉ viết trong `todo7_bai4_pose(L)`, không sửa TODO khác; không đọc ảnh, không sửa dữ liệu gốc; không dán ảnh người vào AI; kèm 5 ca sai (phải ra đủ 5 cờ) và 5 ca đúng (phải ra 0 cờ).
+
 ### 3. Kiểm thử 5 ca sai
 
 | STT | Ca kiểm thử | Cờ mong muốn | Cờ thực tế | Kết quả |
