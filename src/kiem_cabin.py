@@ -673,7 +673,7 @@ def main():
     # hoso_thieu_phieu_co_ban đã được thay bằng todo1_hoso_phieu (TODO-1)
     for fn in (hoso_danh_tinh_co_ban, dms_bang_su_kien, oms_bai1_co_ban,
                todo1_hoso_phieu, todo2_hoso_chia_tap_ma_tran, todo3_dms_su_kien_vs_frame, todo4_dms_ear,
-               todo7_bai4_pose,
+               todo5_bai3_cau_truc, todo6_bai2_mat_na, todo7_bai4_pose,
                tuychon_danh_tinh_nang_cao, tuychon_dms_mar_kich_ban, tuychon_oms_nang_cao, tuychon_bai3_vi_tri):
         fn(L)
     with open(a.out, "w", newline="", encoding="utf-8") as f:
