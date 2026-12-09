@@ -1,26 +1,14 @@
-# Hồ sơ gói dữ liệu cabin GĐ2 — Ô 4: QC tự động (lô CAB-B01)
-
-
+﻿# Hồ sơ gói dữ liệu cabin GĐ2 — Ô 4: QC tự động (lô CAB-B01)
 
 Người lập: Doãn Thị Phương Thảo
 
-
-
 Nhóm: NhomNhoNho
-
-
 
 Ngày: 09/12/2026
 
-
-
 Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
 
-
-
-\## 1. Máy quét gì
-
-
+## 1. Máy quét gì
 
 | Phần | Số mục quét | Số cờ | Cờ mức cao |
 
@@ -32,67 +20,51 @@ Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
 
 | OMS (Bài 1, 2, 4) | 40 ảnh / 264 nhãn | Chờ tích hợp | Chờ tích hợp |
 
+### Kết quả phát triển công cụ QC
 
+- Baseline: Precision 26,7%; Recall 30,8%.
 
-\### Kết quả phát triển công cụ QC
+- TODO-1 và TODO-2: Precision 94,1%; Recall 61,5%.
 
+- TODO-7: Phát hiện đúng 2/2 lỗi Pose trên CAB-L01, kiểm thử giả lập 10/10 PASS.
 
+- Kết quả tích hợp toàn bộ 7 TODO: Chưa xác nhận.
 
-\- Baseline: Precision 26,7%; Recall 30,8%.
+## 2. Người xem gì
 
-\- TODO-1 và TODO-2: Precision 94,1%; Recall 61,5%.
+- Người D đã đối chiếu dữ liệu của 5 cờ OMS mức cao, gồm 4 cờ Pose và 1 cờ thiếu thuộc tính person.
 
-\- TODO-7: Phát hiện đúng 2/2 lỗi Pose trên CAB-L01, kiểm thử giả lập 10/10 PASS.
+- Danh sách bằng chứng: ket-qua/issue_list_thao.csv.
 
-\- Kết quả tích hợp toàn bộ 7 TODO: Chưa xác nhận.
+- Các issue: D-001, D-002, D-003, D-004, D-005.
 
+- Tổng số cờ được cả nhóm kiểm tay: Chờ tổng hợp.
 
+- Số lỗi thật và số ca hợp lệ: Chờ tổng hợp.
 
-\## 2. Người xem gì
+- Precision ước lượng: Chưa tính.
 
+- Mẫu kiểm tay ngoài cờ: Chưa có kết quả tổng hợp.
 
+## 3. Rủi ro đã biết (nói thật phần còn lọt)
 
-\- Người D đã đối chiếu dữ liệu của 5 cờ OMS mức cao, gồm 4 cờ Pose và 1 cờ thiếu thuộc tính person.
+- Script có thể bỏ lọt các bounding box lỏng, điểm landmark sai vị trí giải phẫu hoặc mask không bám sát vật thể mặc dù cấu trúc nhãn hợp lệ.
 
-\- Danh sách bằng chứng: ket-qua/issue\_list\_thao.csv.
+- Trường hợp thiếu hoàn toàn đối tượng có thể không được phát hiện nếu không có annotation để đối chiếu.
 
-\- Các issue: D-001, D-002, D-003, D-004, D-005.
+- Quy tắc kiểm tra danh tính cơ bản từng tạo cờ nhầm khi ghi chú chứa chữ GPS nhưng không có tọa độ.
 
-\- Tổng số cờ được cả nhóm kiểm tay: Chờ tổng hợp.
+- Cần kiểm tra trực quan để phân biệt Occluded và Outside, đồng thời xác nhận các cờ liên quan đến chất lượng hình học.
 
-\- Số lỗi thật và số ca hợp lệ: Chờ tổng hợp.
+- Kết quả kiểm thử giả lập và lô luyện không đảm bảo độ chính xác tuyệt đối trên lô chính thức.
 
-\- Precision ước lượng: Chưa tính.
+## 4. Quyết định lô: Release / Hold / Rework
 
-\- Mẫu kiểm tay ngoài cờ: Chưa có kết quả tổng hợp.
+- Quyết định tạm thời: HOLD.
 
+- Lý do: Chưa tích hợp và kiểm thử toàn bộ 7 TODO; đã ghi nhận các lỗi cấu trúc nhãn OMS cần xử lý, gồm D-001 đến D-005.
 
-
-\## 3. Rủi ro đã biết (nói thật phần còn lọt)
-
-
-
-\- Script có thể bỏ lọt các bounding box lỏng, điểm landmark sai vị trí giải phẫu hoặc mask không bám sát vật thể mặc dù cấu trúc nhãn hợp lệ.
-
-\- Trường hợp thiếu hoàn toàn đối tượng có thể không được phát hiện nếu không có annotation để đối chiếu.
-
-\- Quy tắc kiểm tra danh tính cơ bản từng tạo cờ nhầm khi ghi chú chứa chữ GPS nhưng không có tọa độ.
-
-\- Cần kiểm tra trực quan để phân biệt Occluded và Outside, đồng thời xác nhận các cờ liên quan đến chất lượng hình học.
-
-\- Kết quả kiểm thử giả lập và lô luyện không đảm bảo độ chính xác tuyệt đối trên lô chính thức.
-
-
-
-\## 4. Quyết định lô: Release / Hold / Rework
-
-
-
-\- Quyết định tạm thời: HOLD.
-
-\- Lý do: Chưa tích hợp và kiểm thử toàn bộ 7 TODO; đã ghi nhận các lỗi cấu trúc nhãn OMS cần xử lý, gồm D-001 đến D-005.
-
-\- Việc phải xong trước khi gửi khách:
+- Việc phải xong trước khi gửi khách:
 
 &#x20; 1. Tích hợp đầy đủ các quy tắc QC.
 
@@ -104,11 +76,11 @@ Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
 
 &#x20; 5. Kiểm tra mẫu ngoài cờ để đánh giá nguy cơ bỏ lọt lỗi.
 
-&#x20; 6. Tổng hợp issue\_list.csv và xác định phương án xử lý.
+&#x20; 6. Tổng hợp issue_list.csv và xác định phương án xử lý.
 
 &#x20; 7. Kiểm tra lại chất lượng sau xử lý trước khi quyết định Release.
 
-
-
 Quyết định cuối cùng sẽ được cập nhật sau khi hoàn thành kiểm tra toàn bộ lô.
+
+
 

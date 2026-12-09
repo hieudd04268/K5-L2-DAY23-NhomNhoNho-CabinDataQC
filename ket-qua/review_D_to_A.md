@@ -1,34 +1,24 @@
-\# Kiểm tra chéo D → A – Day 23
+﻿# Kiểm tra chéo D → A – Day 23
 
+- Người kiểm tra: Doãn Thị Phương Thảo
 
+- MSSV: 2A202603255
 
-\- Người kiểm tra: Doãn Thị Phương Thảo
+- Người được kiểm tra: Người A – Nhóm trưởng
 
-\- MSSV: 2A202603255
+- Phạm vi: TODO-1 và TODO-2
 
-\- Người được kiểm tra: Người A – Nhóm trưởng
+- Commit được kiểm tra: af7fa20
 
-\- Phạm vi: TODO-1 và TODO-2
+- Ngày kiểm tra: 09/12/2026
 
-\- Commit được kiểm tra: af7fa20
+- Lô kiểm thử: CAB-L01
 
-\- Ngày kiểm tra: 09/12/2026
-
-\- Lô kiểm thử: CAB-L01
-
-
-
-\## 1. Phương pháp kiểm tra
-
-
+## 1. Phương pháp kiểm tra
 
 Đọc code TODO-1 và TODO-2 trên origin/main. Tạo Git Worktree riêng để chạy kiểm thử độc lập, không thay đổi code của người A và không ảnh hưởng đến nhánh cá nhân.
 
-
-
-\## 2. Kết quả
-
-
+## 2. Kết quả
 
 | Chỉ số | Baseline | Sau cải tiến |
 
@@ -48,65 +38,45 @@
 
 | Điểm script | 0/40 | 25/40 |
 
+## 3. Kiểm tra các quy tắc
 
+- Phiếu đã rút: 1/1.
 
-\## 3. Kiểm tra các quy tắc
+- Phiếu thiếu mục: 1/1.
 
+- Thiếu phiếu: 1/1.
 
+- Synthetic trong tập test: 2/2.
 
-\- Phiếu đã rút: 1/1.
+- Rò rỉ người giữa train và test: 1/1.
 
-\- Phiếu thiếu mục: 1/1.
+- Ô ma trận thiếu dữ liệu: 3/3.
 
-\- Thiếu phiếu: 1/1.
+- Đã bỏ lời gọi hàm hoso_thieu_phieu_co_ban trong main().
 
-\- Synthetic trong tập test: 2/2.
+- Đã loại bỏ 21 cờ nhầm liên quan đến dữ liệu synthetic.
 
-\- Rò rỉ người giữa train và test: 1/1.
+## 4. Nhận xét
 
-\- Ô ma trận thiếu dữ liệu: 3/3.
-
-\- Đã bỏ lời gọi hàm hoso\_thieu\_phieu\_co\_ban trong main().
-
-\- Đã loại bỏ 21 cờ nhầm liên quan đến dữ liệu synthetic.
-
-
-
-\## 4. Nhận xét
-
-
-
-TODO-1 và TODO-2 đã đáp ứng các quy tắc chính trên lô luyện. Mã phieu\_khong\_hop\_le vẫn được công cụ chấm nhận diện đúng đối với trường hợp phiếu đã rút và phiếu thiếu mục.
-
-
+TODO-1 và TODO-2 đã đáp ứng các quy tắc chính trên lô luyện. Mã phieu_khong_hop_le vẫn được công cụ chấm nhận diện đúng đối với trường hợp phiếu đã rút và phiếu thiếu mục.
 
 Có 8 cờ trùng liên quan đến việc báo lỗi theo từng file. Còn một cờ nhầm do ghi chú có chữ GPS nhưng không chứa tọa độ.
 
-
-
 Recall tổng thể chưa đạt 80% do phiên bản kiểm thử chưa tích hợp các TODO của thành viên B, C và D.
 
-
-
-\## 5. Kết luận
-
-
+## 5. Kết luận
 
 PASS – Chấp nhận TODO-1 và TODO-2 trên phạm vi kiểm thử CAB-L01.
 
-
-
 Đề xuất tích hợp code của các thành viên và kiểm thử lại toàn bộ hệ thống trước khi đưa ra quyết định lô chính thức.
 
+## 6. Bằng chứng
+
+- ket-qua/review_a_result.csv
+
+- ket-qua/review_a_score.txt
+
+- Commit af7fa20
 
 
-\## 6. Bằng chứng
-
-
-
-\- ket-qua/review\_a\_result.csv
-
-\- ket-qua/review\_a\_score.txt
-
-\- Commit af7fa20
 
